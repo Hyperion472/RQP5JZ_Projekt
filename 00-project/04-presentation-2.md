@@ -17,11 +17,11 @@ Projektazonosító:  2026-LA-03
 
 | Probléma | Célfelhasználók | Hatókör |
 | --- | --- | --- |
-| Eltérő adatforrások kezelése, Adatminőség, Inkrementális ETL betöltés, Szövegelemzés | Adatgyűjtő (API lekérés, staging réteg, adatbetöltés), Adatelemző (Elemző SQL-ek, teljesítménymérés) | Steam és Youtube API, ETL pipeline, Adatbázis séma, 10+ elemző lekérdezés |
+| Eltérő adatforrások kezelése, Adatminőség, Inkrementális ETL betöltés, Szövegelemzés | Adatgyűjtő (API lekérés, staging réteg, adatbetöltés), Adatelemző (Elemző SQL-ek, teljesítménymérés) | 3 elemzett játék (GTA 5, Cyberpunk 2077, Counter-Strike 2), Steam és Youtube API, ETL pipeline, Adatbázis séma, 10+ elemző lekérdezés |
 
 ---
 
-## Kezdeti technikai javaslat: Adatbázis 1/2
+## Kezdeti technikai javaslat 1/4
 
 | Kérdés | Választott | Alternatíva |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Projektazonosító:  2026-LA-03
 
 ---
 
-## Kezdeti technikai javaslat: Adatbázis 2/2
+## Kezdeti technikai javaslat 2/4
 
 | Kérdés | Választott | Alternatíva |
 | --- | --- | --- |
@@ -39,12 +39,21 @@ Projektazonosító:  2026-LA-03
 
 ---
 
-## Kezdeti technikai javaslat: Alkalmazás
+## Kezdeti technikai javaslat 3/4
 | Kérdés | Választott | Alternatíva |
 | --- | --- | --- |
-| Alkalmazásnyelv | Python: Egyszerűbb kód, közvetlenebb API és AI integráció | C#: Típusbiztonság, folyamatos futásnál jobb teljesítmény |
-| Jelentéselemzés | Jev AI: Pontosabb jelentéselemzés | VADER-Sentiment-Analysis: Gyorsabb, egyszerűbb |
-| API | YT/Steam saját API: Magasabb stabilitás | Külső API használata: Nincs napi kvóta |
+| Alkalmazásnyelv | Python: Egyszerűbb kód, közvetlenebb API és AI integráció | C#: Típusbiztonság, folyamatos teljesítmény |
+| Jelentéselemzés | AI: Pontosabb jelentéselemzés | VADER-Sentiment-Analysis: Egyszerűbb |
+| API | YT/Steam saját API: Magasabb stabilitás | Harmadik fél API: Nincs napi kvóta |
+
+---
+
+## Kezdeti technikai javaslat 4/4
+| Követelmény | Megoldás |
+| --- | --- |
+| Visszakövethetőség | Staging táblában "source_platform" "source_record_id" "ingested_at" "batch_id" |
+| Adatvédelem | HMAC-SHA256 (felhasználónév), SHA-256 (tartalom) |
+| API korlátok | Napi kvóta és sebességkorlátok kezelése: lapozás, exponential backoff, checkpointing |
 
 ---
 
